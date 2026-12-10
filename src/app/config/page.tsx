@@ -24,6 +24,15 @@ const MENUS = [
   { id: "appearance", label: "Aparência", icon: Settings },
 ];
 
+type ConfigButton = {
+  id: string;
+  title: string;
+  icon: string;
+  href?: string;
+  is_special?: boolean;
+  active: boolean;
+};
+
 const MOCK_USERS = [
   {
     id: "1",
@@ -59,7 +68,7 @@ const MOCK_USERS = [
 
 export default function ConfigPage() {
   const [activeMenu, setActiveMenu] = useState("overview");
-  const [buttons, setButtons] = useState([
+  const [buttons, setButtons] = useState<ConfigButton[]>([
     { id: "1", title: "PRÉVIAS", icon: "play", is_special: true, active: true },
     { id: "2", title: "Instagram", icon: "instagram", href: "#", active: true },
     { id: "3", title: "Telegram", icon: "link", href: "#", active: true },
